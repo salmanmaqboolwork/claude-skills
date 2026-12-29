@@ -8,11 +8,5 @@
   },
   "homepage": "https://github.com/salmanmaqboolwork/claude-skills",
   "license": "MIT",
-  "keywords": [
-    "youtube",
-    "thumbnail",
-    "channel",
-    "branding",
-    "design"
-  ]
+  "keywords": ["youtube", "thumbnail", "channel", "branding", "design"]
 }

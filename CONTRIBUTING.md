@@ -2,26 +2,27 @@
 
 ## How the repo is organised
 
-- `skill-source/<skill-name>/` is the only place you edit a skill.
-- `scripts/build.py` generates everything else from it: `plugins/`, `.claude-plugin/marketplace.json` and `dist/<skill-name>.skill`. Never edit those by hand.
+- `plugins/<skill-name>/` is the only place you edit a skill. Each plugin folder is the source.
+- `.claude-plugin/marketplace.json` lists the plugins. Edit it by hand.
+- `scripts/build.py` checks every plugin, validates the repo, and packages each skill as `dist/<skill-name>.skill`. It never edits `plugins/`.
 - `dist/` is git-ignored. Its `.skill` file is for people who install the skill as a file in the Claude app.
 
 ## Add a new skill
 
-1. Create `skill-source/<skill-name>/` with:
-   - `plugin.json`: name (must match the folder name), description, version, author, license
-   - `plugin-README.md`: the README shown on the plugin page (install steps, what information to give it)
-   - `SKILL.md` and its other files (`references/`, `scripts/`, `assets/`, `examples/`, and a `README.md` if you want one inside the skill)
-2. Add the marketplace's own name, owner and description in `skill-source/marketplace.json` only if you need to change them. New skills are picked up automatically.
+1. Create `plugins/<skill-name>/` with:
+   - `.claude-plugin/plugin.json`: name (must match the folder name), description, version, author, license
+   - `README.md`: the plugin page (install steps, what information to give it before starting)
+   - `skills/<skill-name>/` with `SKILL.md` and its other files (`references/`, `scripts/`, `assets/`, `examples/`, and a `README.md` if you want one inside the skill)
+2. Add an entry for it to `.claude-plugin/marketplace.json`, with `name`, `source` (`./plugins/<skill-name>`), `description` and `version`.
 3. Build and validate:
 
    ```bash
    python3 scripts/build.py
    ```
 
-   The script stops with an error if `claude plugin validate --strict` fails.
+   The script stops with an error if the marketplace does not list every plugin, or if `claude plugin validate --strict` fails.
 4. Add a row to the table in the root `README.md`.
-5. Run the privacy check below, then commit `skill-source/`, `plugins/`, `.claude-plugin/` and `README.md`. Do not commit `dist/`.
+5. Run the privacy check below, then commit `plugins/`, `.claude-plugin/` and `README.md`. Do not commit `dist/`.
 
 ## Privacy check (required before every commit)
 

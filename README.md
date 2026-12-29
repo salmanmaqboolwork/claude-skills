@@ -33,7 +33,7 @@ Each skill asks for your details once and keeps them in a profile on your own ma
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to add a skill or to report a problem. Skills are edited in `skill-source/` and built with `python3 scripts/build.py`.
+See [CONTRIBUTING.md](CONTRIBUTING.md) to add a skill or to report a problem. Each skill lives in `plugins/<skill-name>/`. Run `python3 scripts/build.py` to check it and package the `.skill` file.
 
 ## About
 
