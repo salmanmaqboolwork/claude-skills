@@ -9,7 +9,7 @@
     {
       "name": "youtube-channel-studio",
       "source": "./plugins/youtube-channel-studio",
-      "description": "Set up a YouTube channel and design its banner, profile picture, watermark, thumbnails and words in one brand style.",
+      "description": "Set up a YouTube channel and design its banner, profile picture, watermark, thumbnails, titles, descriptions and first comments in one brand style.",
       "version": "1.0.0"
     }
   ]

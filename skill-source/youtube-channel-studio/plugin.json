@@ -1,0 +1,12 @@
+{
+  "name": "youtube-channel-studio",
+  "description": "Set up a YouTube channel and design its banner, profile picture, watermark, thumbnails, titles, descriptions and first comments in one brand style.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Muhammad Salman Maqbool",
+    "url": "https://maqminds.com"
+  },
+  "homepage": "https://github.com/salmanmaqboolwork/claude-skills",
+  "license": "MIT",
+  "keywords": ["youtube", "thumbnail", "channel", "branding", "design"]
+}

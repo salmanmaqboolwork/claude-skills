@@ -1,19 +1,27 @@
 # Contributing
 
+## How the repo is organised
+
+- `skill-source/<skill-name>/` is the only place you edit a skill.
+- `scripts/build.py` generates everything else from it: `plugins/`, `.claude-plugin/marketplace.json` and `dist/<skill-name>.skill`. Never edit those by hand.
+- `dist/` is git-ignored. Its `.skill` file is for people who install the skill as a file in the Claude app.
+
 ## Add a new skill
 
-1. Create `plugins/<skill-name>/` with:
-   - `.claude-plugin/plugin.json` (name, description, version, author, license)
-   - `README.md` (what it does, install steps, what information to give it before starting)
-   - `skills/<skill-name>/` with `SKILL.md` and its files
-2. Add an entry to `.claude-plugin/marketplace.json` with `name`, `source` and `description`.
-3. Add a row to the table in the root `README.md`.
-4. Check the plugin and the marketplace:
+1. Create `skill-source/<skill-name>/` with:
+   - `plugin.json`: name (must match the folder name), description, version, author, license
+   - `plugin-README.md`: the README shown on the plugin page (install steps, what information to give it)
+   - `SKILL.md` and its other files (`references/`, `scripts/`, `assets/`, `examples/`, and a `README.md` if you want one inside the skill)
+2. Add the marketplace's own name, owner and description in `skill-source/marketplace.json` only if you need to change them. New skills are picked up automatically.
+3. Build and validate:
 
    ```bash
-   claude plugin validate --strict plugins/<skill-name>
-   claude plugin validate --strict .
+   python3 scripts/build.py
    ```
+
+   The script stops with an error if `claude plugin validate --strict` fails.
+4. Add a row to the table in the root `README.md`.
+5. Run the privacy check below, then commit `skill-source/`, `plugins/`, `.claude-plugin/` and `README.md`. Do not commit `dist/`.
 
 ## Privacy check (required before every commit)
 

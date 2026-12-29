@@ -4,3 +4,7 @@ profile/
 brand/
 thumbnails/
 __pycache__/
+
+# Generated and local
+dist/
+__pycache__/
