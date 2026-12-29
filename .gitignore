@@ -1,0 +1,6 @@
+profile/
+*.skill
+.DS_Store
+brand/
+thumbnails/
+__pycache__/
